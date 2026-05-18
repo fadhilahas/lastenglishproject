@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Broken Translator ⚡ Reality Club Vibes</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght=400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at center, #ffffff 0%, #fff0f5 40%, #ffb6c1 75%, #ff69b4 100%);
+  padding:20px;
+  position: relative;
+  overflow: hidden;
+}
+
+#shining-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gw{
+  width:100%;
+  max-width: 950px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 5px dashed #ff1493;
+  border-radius: 35px;
+  padding:22px;
+  position:relative;
+  box-shadow: 0 0 40px #ff69b4, inset 0 0 25px rgba(255, 182, 193, 0.8);
+  z-index:10;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 20px;
+}
+
+.left-side {
+  grid-column: 1;
+}
+
+.right-side {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.clouds{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity: 0.25;}
+.cloud{position:absolute;background:#ffb6c1;border-radius:50px;}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#ffb6c1;border-radius:50%;}
+.c1{width:80px;height:26px;top:18px;left:5%;animation:drift 18s linear infinite;}
+.c1::before{width:36px;height:36px;top:-18px;left:10px;}
+.c1::after{width:26px;height:26px;top:-12px;left:34px;}
+@keyframes drift{0%{transform:translateX(0);}50%{transform:translateX(15px);}100%{transform:translateX(0);}}
+
+.mascot-wrap{position:absolute;bottom:16px;right:22px;z-index:10;text-align:center;}
+.mascot{font-size:38px;animation:mascotBounce 2s ease-in-out infinite;display:block;filter:drop-shadow(0 4px 8px rgba(255, 20, 147, 0.4));}
+.mascot-bubble{background:#fff0f5; border: 2px solid #ff69b4; border-radius:14px 14px 4px 14px;padding:5px 10px;font-size:10px;color:#d2143a;font-weight:800;margin-bottom:4px;box-shadow:0 4px 10px rgba(255,105,180,0.3);max-width:110px;}
+@keyframes mascotBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+.main{position:relative;z-index:2;}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.game-logo{font-size:22px;font-weight:900;background:linear-gradient(45deg,#ff1493,#ff69b4,#ff007f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter: drop-shadow(0 2px 4px rgba(255,20,147,0.2));}
+.theme-pill{background:#fff0f5; border: 1.5px solid #ff69b4; border-radius:20px;padding:4px 12px;font-size:11px;font-weight:800;color:#ff1493;}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px;}
+.stat-card{background:rgba(255, 240, 245, 0.8); border: 2px solid rgba(255,182,193,0.5); border-radius:14px;padding:8px 6px;text-align:center;box-shadow: 0 4px 8px rgba(255,182,193,0.2);}
+.stat-card:nth-child(1) { border-color: #ffaa00; }
+.stat-card:nth-child(2) { border-color: #ff1493; }
+.stat-card:nth-child(3) { border-color: #ff69b4; }
+.stat-card:nth-child(4) { border-color: #ba55d3; }
+.stat-icon{font-size:14px;display:block;}
+.stat-num{font-size:16px;font-weight:900;color:#c71585;display:block;}
+.stat-lbl{font-size:8.5px;color:#db7093;font-weight:800;text-transform:uppercase;}
+
+.timer-wrap{margin-bottom:14px;}
+.timer-bg{background:#fff5f7;border-radius:20px;height:12px;overflow:hidden;border: 1.5px solid #ffb6c1;}
+.timer-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#ff69b4,#ff1493);box-shadow: 0 0 8px #ff69b4;transition:width 1s linear,background 0.5s;}
+
+.ai-row{display:flex;align-items:center;gap:10px;background:rgba(255, 240, 245, 0.6); border: 1.5px solid #ffb6c1; border-radius:16px;padding:10px 12px;}
+.ai-ava{font-size:22px;flex-shrink:0;}
+.ai-txt{font-size:12px;font-weight:800;color:#c71585;line-height:1.4;}
+
+.q-card{background:#ffffff; border: 3px solid #ff69b4; border-radius:20px;padding:16px;box-shadow:0 6px 15px rgba(255,105,180,0.15);position:relative;overflow:hidden;}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ff1493,#ff69b4);}
+.ctx-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.ctx-tag{font-size:10px;font-weight:800;color:#ff1493;background:rgba(255,182,193,0.3);padding:3px 10px;border-radius:10px;}
+.wrong-sent{font-size:16px;font-weight:800;color:#4a4a4a;line-height:1.4;}
+.wrong-sent span{color:#ff007f; background: rgba(255,0,127,0.1); padding: 0 5px; border-radius: 4px; border-bottom: 2px dashed #ff007f;}
+
+.choices-grid{display:grid;gap:9px;}
+.cbtn{
+  background: #ffffff;border:2px solid #ffb6c1;border-radius:16px;
+  padding:12px 14px;font-size:13px;font-weight:800;color:#c71585;
+  cursor:pointer;text-align:left;transition:all 0.18s;
+  font-family:'Nunito',sans-serif;width:100%;
+  box-shadow: 0 4px 6px rgba(255,182,193,0.15);
+}
+.cbtn:hover:not(:disabled){transform:scale(1.02);box-shadow:0 0 15px rgba(255,105,180,0.4);border-color:#ff1493;}
+.cbtn.correct{background:linear-gradient(135deg,#70e570,#50c878);border-color:#50c878;color:#ffffff;font-weight:900;box-shadow:0 0 15px #50c878;animation:popIn 0.3s ease;}
+.cbtn.wrong{background:linear-gradient(135deg,#ff4d6d,#ff1a43);border-color:#ff1a43;color:#ffffff;font-weight:900;box-shadow:0 0 15px #ff1a43;animation:shake 0.4s ease;}
+
+@keyframes popIn{0%{transform:scale(0.95);}60%{transform:scale(1.03);}100%{transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-5px);}40%{transform:translateX(5px);}}
+
+.fbk{
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 18px;
+  border: 2px solid #ba55d3;
+  box-shadow: 0 6px 20px rgba(186, 85, 211, 0.25);
+  display: none; 
+  animation: fadeIn 0.3s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fbk-title{font-size:14px;font-weight:900;color:#ff1493;margin-bottom:6px;text-transform: uppercase;letter-spacing: 0.5px;}
+.fbk-why{font-size:12.5px;color:#5a5a5a;line-height:1.6;font-weight:700;}
+.combo-txt{text-align:center;font-size:14px;font-weight:900;min-height:18px;}
+
+.xp-row{display:flex;align-items:center;gap:8px;}
+.xp-lbl{font-size:10px;font-weight:800;color:#db7093;min-width:64px;}
+.xp-bg{flex:1;background:#fff5f7;border-radius:20px;height:10px;overflow:hidden;border:1.5px solid #ffb6c1;}
+.xp-fill{height:100%;background:linear-gradient(90deg,#ffaa00,#ff1493);border-radius:20px;transition:width 0.4s;}
+
+.star-p{position:absolute;pointer-events:none;z-index:20;animation:starFall 1.2s ease-out forwards;}
+@keyframes starFall{0%{transform:translateY(0) scale(1.3) rotate(0deg);opacity:1;}100%{transform:translateY(-60px) scale(0.2) rotate(180deg);opacity:0;}}
+
+.end-screen{text-align:center;padding:24px 10px 16px;}
+.end-mascot{font-size:58px;display:block;margin-bottom:10px;filter:drop-shadow(0 4px 8px rgba(255,20,147,0.3));}
+.end-title{font-size:24px;font-weight:900;margin-bottom:5px;color:#ff1493;}
+.end-sub{font-size:14px;color:#c71585;font-weight:800;margin-bottom:14px;}
+.end-rank-pill{display:inline-block;padding:7px 20px;border-radius:20px;font-size:13px;font-weight:800;margin-bottom:14px;}
+
+.retry-btn{
+  background:linear-gradient(135deg,#ff007f,#ff69b4);color:#ffffff;border:none;
+  border-radius:16px;padding:13px 30px;font-size:14px;font-weight:900;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  box-shadow:0 6px 15px rgba(255,20,147,0.3);transition:all 0.2s;
+}
+.retry-btn:hover{transform:scale(1.04); box-shadow:0 6px 25px #ff007f;}
+
+.intro-screen{
+  position:fixed;inset:0;
+  background:radial-gradient(circle at center, #ffffff 0%, #fff0f5 40%, #ffb6c1 75%, #ff69b4 100%);
+  display:flex;justify-content:center;align-items:center;
+  z-index:9999;
+  animation:fadeOutIntro 0.8s ease forwards;
+  animation-delay:2.5s;
+}
+@keyframes fadeOutIntro{to{opacity:0;visibility:hidden;}}
+.intro-box{text-align:center;}
+.intro-box h2{font-size:28px;font-weight:900;color:#ff1493;background:linear-gradient(135deg,#ff007f,#ff69b4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 4px rgba(255,20,147,0.2));}
+.intro-box p{font-size:13px;color:#db7093;font-weight:800;margin-bottom:18px;}
+.loading-bar{width:220px;height:10px;background:rgba(255,255,255,0.6);border:2px solid #ffb6c1;border-radius:20px;overflow:hidden;margin:0 auto;}
+.loading-fill{width:0%;height:100%;background:linear-gradient(90deg,#ff007f,#ff69b4);animation:loadUp 2.5s linear forwards;border-radius:20px;}
+@keyframes loadUp{to{width:100%;}}
+
+.credit{position:fixed;right:14px;bottom:12px;font-size:11px;font-weight:800;color:#ff1493;background:#ffffff;padding:6px 14px;border-radius:14px;box-shadow:0 4px 12px rgba(255,105,180,0.25);border: 1.5px solid #ff69b4; z-index:999;}
+
+@media(max-width:850px){
+  .gw { max-width: 500px; }
+  .game-layout { grid-template-columns: 1fr; gap: 16px; }
+  .left-side, .right-side { grid-column: auto; }
+  .fbk { margin-top: 10px; }
+}
+@media(max-width:480px){
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  body{padding:10px;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="shining-canvas"></canvas>
+
+<div class="intro-screen">
+  <div class="intro-box">
+    <div style="font-size:48px;margin-bottom:10px;filter:drop-shadow(0 4px 8px rgba(255,20,147,0.3))">💖</div>
+    <h2>Broken Translator</h2>
+    <p>Reality Club Edition • Loading Side-by-Side UI...</p>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+  </div>
+</div>
+
+<div class="credit">Fadhilah As Syifa | 2505181036</div>
+
+<div class="gw" id="gw">
+  <div class="clouds">
+    <div class="cloud c1"></div>
+  </div>
+
+  <div class="mascot-wrap" id="mascotWrap" style="display:none;">
+    <div class="mascot-bubble" id="mascotBubble">Let's rock~! ⚡</div>
+    <span class="mascot" id="mascot">🎸</span>
+  </div>
+
+  <div class="main">
+    <div id="mainGame">
+      <div class="top-bar">
+        <span class="game-logo">⚡ Broken Translator</span>
+        <span class="theme-pill" id="themePill">🎸 Loading</span>
+      </div>
+      
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-icon">⭐</span><span class="stat-num" id="scoreEl">0</span><span class="stat-lbl">Score</span></div>
+        <div class="stat-card"><span class="stat-icon">💖</span><span class="stat-num" id="livesEl">3</span><span class="stat-lbl">Lives</span></div>
+        <div class="stat-card"><span class="stat-icon">📝</span><span class="stat-num" id="qnEl">1/10</span><span class="stat-lbl">Question</span></div>
+        <div class="stat-card"><span class="stat-icon">🔮</span><span class="stat-num" id="lvlEl">Lv1</span><span class="stat-lbl">Level</span></div>
+      </div>
+      
+      <div class="timer-wrap">
+        <div class="timer-bg"><div class="timer-fill" id="timerFill" style="width:100%;"></div></div>
+      </div>
+
+      <div class="game-layout">
+        
+        <div class="left-side">
+          <div class="q-card" style="margin-bottom: 12px;">
+            <div class="ctx-row">
+              <span class="ctx-icon" id="ctxIcon">🎵</span>
+              <span class="ctx-tag" id="ctxTag">Context</span>
+            </div>
+            <div class="wrong-sent" id="wrongSent">"Loading..."</div>
+          </div>
+          <div class="choices-grid" id="choicesGrid"></div>
+        </div>
+
+        <div class="right-side">
+          <div class="ai-row" id="aiRow">
+            <span class="ai-ava" id="aiAva">🎤</span>
+            <span class="ai-txt" id="aiTxt">Welcome back! Ready to fix some broken lines? Let's cue the music! 🎸</span>
+          </div>
+          <div class="combo-txt" id="comboTxt"></div>
+          
+          <div class="fbk" id="fbk">
+            <div class="fbk-title" id="fbkTitle"></div>
+            <div class="fbk-why" id="fbkWhy"></div>
+          </div>
+        </div>
+
+      </div> 
+      
+      <div class="xp-row" style="margin-top: 14px;">
+        <span class="xp-lbl" id="xpLbl">XP 0/100</span>
+        <div class="xp-bg"><div class="xp-fill" id="xpFill" style="width:0%;"></div></div>
+      </div>
+    </div>
+    
+    <div class="end-screen" id="endScreen" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+const bgMusic = new Audio('anjai.mpeg'); bgMusic.loop = true;
+const correctSound = new Audio('true.mpeg');
+
+function startBgMusic() { bgMusic.play().catch(e => {}); document.removeEventListener('click', startBgMusic); }
+document.addEventListener('click', startBgMusic);
+
+const THEMES = [
+  { name:"🎸 Indie Stage",icon:"🎸",mascot:"🐱",contexts:["Backstage interview","Soundcheck session","Talking to fans","Tuning the guitar"] },
+  { name:"🌌 Night Drive",icon:"🚗",mascot:"🐰",contexts:["Listening to radio","At a neon gas station","Stargazing on a roof"] },
+  { name:"🎧 Vinyl Record",icon:"💿",mascot:"🐻",contexts:["Browsing a music store","Playing old records","Discussing favorite tracks"] }
+];
+
+const QS = [
+  { wrong:"I am boring in this class.", choices:["I am bored in this class.","I am boring in this class.","I feel boring here.","This class boring me."], answer:"I am bored in this class.", why:"'Boring' describes a characteristic of something, while 'Bored' describes an emotion/feeling. Since you are experiencing the feeling, use 'bored'! ⚡" },
+  { wrong:"Open the lamp please.", choices:["Turn on the lamp please.","Open the lamp please.","Start the lamp please.","Switch the lamp."], answer:"Turn on the lamp please.", why:"Doors or windows can be 'opened'. For electrical appliances or lights, you should use 'turn on' or 'switch on'! 💡" },
+  { wrong:"I want to go to home.", choices:["I want to go home.","I want to go to home.","I want go home.","I want to going home."], answer:"I want to go home.", why:"The word 'home' acts as an adverb of place here, so it pairs directly with directional verbs. No preposition 'to' is needed! 🏠" },
+  { wrong:"He is more younger than me.", choices:["He is younger than me.","He is more younger than me.","He younger than me.","He is most young than me."], answer:"He is younger than me.", why:"Short adjectives (one syllable) take the suffix '-er' (younger). Adding 'more' creates an incorrect double comparative error! ❌" },
+  { wrong:"I no understand what you say.", choices:["I don't understand what you're saying.","I no understand what you say.","I not understand you.","I can't understand nothing."], answer:"I don't understand what you're saying.", why:"Negative structures in English require an auxiliary verb like 'don't' before the main verb. 'I no understand' is ungrammatical. 🚫" },
+  { wrong:"She always be late.", choices:["She is always late.","She always be late.","She always being late.","She always is late."], answer:"She is always late.", why:"The base form 'be' must be conjugated to match the subject and tense. For the singular third-person 'She', the correct present form is 'is'. ✅" },
+  { wrong:"Can you repeat again?", choices:["Can you repeat that?","Can you repeat again?","Can you say repeat?","Can again you repeat?"], answer:"Can you repeat that?", why:"The verb 'repeat' already means to say or do something over again. Adding the word 'again' creates a redundant repetition! 😄" },
+  { wrong:"Yesterday I am sick.", choices:["Yesterday I was sick.","Yesterday I am sick.","Yesterday I sick.","Yesterday I were sick."], answer:"Yesterday I was sick.", why:"The adverb 'Yesterday' indicates a past event. Therefore, the present tense to-be 'am' must be changed to its past singular form 'was'. ⏰" },
+  { wrong:"I very like this food.", choices:["I really like this food.","I very like this food.","I like very this food.","I too like this food."], answer:"I really like this food.", why:"The intensifier 'very' cannot modify verbs directly. Use 'really' instead to make the sentence sound natural and correct! 🍜" },
+  { wrong:"Please explain me this problem.", choices:["Please explain this problem to me.","Please explain me this problem.","Please to explain me this.","Please explain me it."], answer:"Please explain this problem to me.", why:"The verb 'explain' requires the preposition 'to' before the person receiving the explanation. The structure is: explain + item + to + person. 📖" }
+];
+
+const MASCOT_MSGS = {
+  idle:["Let's rock~! ⚡","Keep the beat! 🥁","Vibes on point! 🌌"],
+  correct:["Perfect hit! 🎉","That's brilliant! ⭐","Awesome groove~! ⚡"],
+  wrong:["Missed a beat... 😿","Keep your chin up! 💜","Next track! 🌸"],
+  timeout:["Tempo dropped! ⏰","Time ran out! 😱"]
+};
+
+let qs=[], idx=0, score=0, lives=3, combo=0, xp=0, level=1;
+let timeLeft=15, timerInt, theme, answered=false;
+
+function shuffle(a){ return [...a].sort(()=>Math.random()-0.5); }
+
+function initGame(){
+  theme = THEMES[Math.floor(Math.random()*THEMES.length)];
+  document.getElementById("themePill").textContent = theme.name;
+  document.getElementById("mascot").textContent = theme.mascot;
+  qs = shuffle(QS).slice(0,10).map((q,i)=>({...q, ctx:theme.contexts[i%theme.contexts.length]}));
+  idx=0; score=0; lives=3; combo=0; xp=0; level=1; answered=false;
+  
+  updateStats();
+  document.getElementById("endScreen").style.display="none";
+  document.getElementById("mainGame").style.display="block";
+  loadQ();
+  bgMusic.currentTime = 0; bgMusic.play().catch(e => {});
+}
+
+function updateStats(){
+  document.getElementById("scoreEl").textContent = lives <= 0 ? 0 : score;
+  document.getElementById("livesEl").textContent = lives < 0 ? 0 : lives;
+  document.getElementById("qnEl").textContent = (idx+1)+"/"+qs.length;
+  document.getElementById("lvlEl").textContent = "Lv"+level;
+  document.getElementById("xpLbl").textContent = "XP "+xp+"/100";
+  document.getElementById("xpFill").style.width = xp+"%";
+}
+
+function aiSay(txt, ava){
+  document.getElementById("aiTxt").textContent = txt;
+  if(ava) document.getElementById("aiAva").textContent = ava;
+}
+
+function mascotSay(type){
+  const msgs = MASCOT_MSGS[type];
+  document.getElementById("mascotBubble").textContent = msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+function loadQ(){
+  answered = false;
+  clearInterval(timerInt);
+  document.getElementById("fbk").style.display = "none";
+  
+  document.getElementById("comboTxt").textContent = "";
+  const q = qs[idx];
+  document.getElementById("ctxIcon").textContent = theme.icon;
+  document.getElementById("ctxTag").textContent = q.ctx;
+  document.getElementById("wrongSent").innerHTML = '"<span>'+q.wrong+'</span>"';
+  const grid = document.getElementById("choicesGrid");
+  grid.innerHTML = "";
+  shuffle(q.choices).forEach(c => {
+    const b = document.createElement("button");
+    b.className = "cbtn"; b.textContent = c;
+    b.onclick = () => checkAns(c, b, q);
+    grid.appendChild(b);
+  });
+  updateStats();
+  const openers = ["Spot the broken lyrics! 🔍","This lines feel out of tune... 😂","Listen carefully to the structure! 👀","Watch out, subtle mistake! ⚡"];
+  aiSay(openers[idx%openers.length], "🎤");
+  mascotSay("idle");
+  startTimer();
+}
+
+function startTimer(){
+  timeLeft = 15;
+  const fill = document.getElementById("timerFill");
+  fill.style.width = "100%";
+  fill.style.background = "linear-gradient(90deg,#ff69b4,#ff1493)";
+  timerInt = setInterval(()=>{
+    timeLeft--;
+    fill.style.width = (timeLeft/15*100)+"%";
+    if(timeLeft<=5){
+      fill.style.background = "linear-gradient(90deg,#ff0055,#ff0000)";
+      mascotSay("timeout");
+    }
+    if(timeLeft<=0){
+      clearInterval(timerInt);
+      if(!answered){
+        answered=true; lives--; combo=0;
+        aiSay("Time's up! ⏰","😰");
+        mascotSay("wrong");
+        showFbk(false, qs[idx]);
+        updateStats();
+        if(lives <= 0) setTimeout(gameOver, 2000);
+        else setTimeout(nextQ, 2600);
+      }
+    }
+  }, 1000);
+}
+
+function checkAns(choice, btn, q){
+  if(answered) return;
+  answered = true;
+  clearInterval(timerInt);
+  document.querySelectorAll(".cbtn").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===q.answer) b.classList.add("correct");
+  });
+  
+  if(choice===q.answer){
+    correctSound.currentTime = 0; correctSound.play();
+    btn.className="cbtn correct";
+    combo++;
+    const pts = 10+(combo>1?(combo-1)*5:0);
+    score+=pts; xp+=25; if(xp>=100){xp-=100; level++;}
+    
+    const cf = document.getElementById("comboTxt");
+    if(combo >= 2) cf.innerHTML='<span style="color:#50c878; text-shadow:0 0 8px #50c878;">🔥 COMBO x'+combo+'! +'+pts+'pts</span>';
+    else cf.innerHTML='<span style="color:#50c878;">✅ Hit! +'+pts+'pts</span>';
+    
+    aiSay("Splendid! The line flows smoothly! 🌌","🌟");
+    showFbk(true, q);
+    spawnParticles(true);
+    updateStats();
+    setTimeout(nextQ, 2800); 
+  } else {
+    btn.className="cbtn wrong";
+    combo=0; lives--;
+    document.getElementById("comboTxt").innerHTML='<span style="color:#ff1a43;">❌ Glitch detected!</span>';
+    aiSay("A bit off-key! Read the note! 🎸","🎸");
+    showFbk(false, q);
+    spawnParticles(false);
+    updateStats();
+    if(lives<=0) setTimeout(gameOver,3000);
+    else setTimeout(nextQ,3200);
+  }
+}
+
+function showFbk(correct, q){
+  const box=document.getElementById("fbk");
+  const title=document.getElementById("fbkTitle");
+  const why=document.getElementById("fbkWhy");
+  
+  box.style.display="block";
+  box.style.borderLeftColor=correct?"#50c878":"#ff1a43";
+  box.style.borderRightColor=correct?"#50c878":"#ff1a43";
+  title.textContent=correct?"💡 Producer's Note:":"💡 Correct Track:";
+  
+  why.innerHTML = correct ? q.why : `Should be: <strong>"${q.answer}"</strong><br><br>${q.why}`;
+}
+
+function spawnParticles(correct){
+  const wrap=document.getElementById("gw");
+  const syms=correct?["✨","⭐","🌸","💖","🎶"]:["🧸","💔"];
+  for(let i=0;i<8;i++){
+    const p=document.createElement("div"); p.className="star-p";
+    p.style.cssText=`position:absolute;pointer-events:none;z-index:20;
+      font-size:${10+Math.random()*12}px; left:${15+Math.random()*70}%; top:${20+Math.random()*50}%;
+      color:${correct?'#ff1493':'#ff1a43'}; animation-delay:${Math.random()*0.2}s;`;
+    p.textContent=syms[Math.floor(Math.random()*syms.length)];
+    wrap.appendChild(p); setTimeout(()=>p.remove(),1400);
+  }
+}
+
+function nextQ(){
+  idx++;
+  if(lives<=0){gameOver();return;}
+  if(idx>=qs.length){finishGame();return;}
+  loadQ();
+}
+
+function getRank(s){
+  if(s>=120) return {icon:"👑",text:"Indie Legend!",c:"#ff1493",bg:"rgba(255,20,147,0.1)"};
+  return {icon:"🎧",text:"Opening Act~",c:"#db7093",bg:"rgba(255,182,193,0.15)"};
+}
+
+function finishGame(){
+  clearInterval(timerInt);
+  const r=getRank(score);
+  document.getElementById("mainGame").style.display="none";
+  const end=document.getElementById("endScreen");
+  end.style.display="block";
+  end.innerHTML=`
+    <span class="end-mascot">✨</span>
+    <div class="end-title" style="color:#ff1493;">Show Concluded! 🎉</div>
+    <div class="end-sub">Final Score: <strong style="color:#c71585;">${score}</strong></div>
+    <div class="end-rank-pill" style="color:${r.c};background:${r.bg};border:1px solid ${r.c};">${r.icon} ${r.text}</div>
+    <button class="retry-btn" onclick="initGame()">🔄 Play Another Set!</button>
+  `;
+}
+
+function gameOver(){
+  clearInterval(timerInt);
+  document.getElementById("mainGame").style.display="none";
+  const end=document.getElementById("endScreen");
+  end.style.display="block";
+  end.innerHTML=`
+    <span class="end-mascot">💔</span>
+    <div class="end-title" style="color:#ff1a43;">Setlist Interrupted~</div>
+    <div style="font-size:13px;color:#db7093;font-weight:700;">Redirecting to safe life recovery page...</div>
+  `;
+  setTimeout(() => { window.location.href = "nyawa.html"; }, 2500);
+}
+
+const canvas = document.getElementById('shining-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const symbols = ['⭐','✨','🌸','💖','🍬','🎈','🐰','✨','🎀','🌈','🧸'];
+
+class GlitterParticle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 14 + 10;
+    this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+    this.opacity = Math.random();
+    this.fadeSpeed = 0.005 + Math.random() * 0.01;
+    const colors = ['#ff69b4', '#ff1493', '#ff007f', '#ffb6c1', '#ffffff', '#ffe4e1'];
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+  update() {
+    this.x += this.speedX; this.y += this.speedY;
+    this.opacity += this.fadeSpeed;
+    if (this.opacity > 1 || this.opacity < 0) this.fadeSpeed = -this.fadeSpeed;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+      this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+    }
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = Math.abs(this.opacity);
+    ctx.font = `${this.size}px Arial`;
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = this.color;
+    ctx.fillText(this.symbol, this.x, this.y);
+    ctx.restore();
+  }
+}
+
+function initGlitter() {
+  particles = []; for (let i = 0; i < 120; i++) particles.push(new GlitterParticle());
+}
+function animateGlitter() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateGlitter);
+}
+initGlitter(); animateGlitter();
+
+initGame();
+</script>
+</body>
+</html>

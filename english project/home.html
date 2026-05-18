@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>✨ Welcome! ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --pink:#ff6eb4;
+  --hot:#ff2d78;
+  --baby:#ffb3d9;
+  --cream:#fff0f7;
+  --lilac:#e8aaff;
+  --mint:#aff7e2;
+  --yellow:#ffe96b;
+}
+
+body{
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffd6ec 0%,#ffadd6 30%,#f9b4ff 60%,#c9b4ff 100%);
+  background-attachment:fixed;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  overflow-x:hidden;
+  overflow-y:auto;
+  position:relative;
+  padding:40px 16px 60px;
+}
+
+/* ===== SHINING BACKGROUND ===== */
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.35), transparent 20%),
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,.25), transparent 20%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,.2), transparent 20%);
+  pointer-events:none;
+  animation:bgGlow 6s ease-in-out infinite alternate;
+  z-index:0;
+}
+
+@keyframes bgGlow{
+  from{
+    opacity:.5;
+    transform:scale(1);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1.08);
+  }
+}
+
+/* ===== FLOATING BACKGROUND ===== */
+
+.deco-bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.bubble{
+  position:absolute;
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  opacity:.35;
+}
+
+.b1{
+  width:90px;
+  height:90px;
+  background:var(--pink);
+  left:5%;
+  animation-duration:9s;
+  bottom:-100px;
+}
+
+.b2{
+  width:50px;
+  height:50px;
+  background:var(--lilac);
+  left:15%;
+  animation-duration:12s;
+  bottom:-100px;
+}
+
+.b3{
+  width:70px;
+  height:70px;
+  background:var(--yellow);
+  left:30%;
+  animation-duration:8s;
+  bottom:-100px;
+}
+
+.b4{
+  width:40px;
+  height:40px;
+  background:var(--mint);
+  left:50%;
+  animation-duration:11s;
+  bottom:-100px;
+}
+
+.b5{
+  width:80px;
+  height:80px;
+  background:var(--baby);
+  left:65%;
+  animation-duration:10s;
+  bottom:-100px;
+}
+
+.b6{
+  width:55px;
+  height:55px;
+  background:var(--hot);
+  left:80%;
+  animation-duration:7s;
+  bottom:-100px;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) rotate(0deg);
+    opacity:.35;
+  }
+
+  100%{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* ===== FLOATING EMOJI ===== */
+
+.emoji-float{
+  position:absolute;
+  font-size:28px;
+  animation:emojiDrift ease-in-out infinite;
+}
+
+.e1{
+  top:5%;
+  left:3%;
+  animation-duration:4s;
+}
+
+.e2{
+  top:10%;
+  right:5%;
+  animation-duration:5s;
+}
+
+.e3{
+  top:20%;
+  left:8%;
+  animation-duration:3.5s;
+}
+
+.e4{
+  top:30%;
+  right:10%;
+  animation-duration:4.5s;
+}
+
+.e5{
+  top:60%;
+  left:4%;
+  animation-duration:6s;
+}
+
+.e6{
+  top:75%;
+  right:6%;
+  animation-duration:3.8s;
+}
+
+@keyframes emojiDrift{
+  0%,100%{
+    transform:translateY(0) rotate(-8deg);
+  }
+
+  50%{
+    transform:translateY(-18px) rotate(8deg);
+  }
+}
+
+/* ===== SHINING STARS ===== */
+
+.star{
+  position:absolute;
+  color:white;
+  font-size:18px;
+  animation:twinkle linear infinite;
+}
+
+.s1{
+  top:8%;
+  left:12%;
+  animation-duration:2s;
+}
+
+.s2{
+  top:15%;
+  right:18%;
+  animation-duration:3s;
+}
+
+.s3{
+  top:35%;
+  left:25%;
+  animation-duration:2.5s;
+}
+
+.s4{
+  top:55%;
+  right:10%;
+  animation-duration:4s;
+}
+
+.s5{
+  bottom:18%;
+  left:15%;
+  animation-duration:2.2s;
+}
+
+.s6{
+  bottom:10%;
+  right:22%;
+  animation-duration:3.5s;
+}
+
+@keyframes twinkle{
+  0%,100%{
+    transform:scale(1) rotate(0deg);
+    opacity:.4;
+  }
+
+  50%{
+    transform:scale(1.8) rotate(180deg);
+    opacity:1;
+    text-shadow:
+      0 0 10px white,
+      0 0 20px #ffd6ff,
+      0 0 30px #ff9ee0;
+  }
+}
+
+/* ===== HEARTS ===== */
+
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation:heartFloat ease-in-out infinite;
+}
+
+.h1{
+  left:8%;
+  top:70%;
+  animation-duration:5s;
+}
+
+.h2{
+  right:10%;
+  top:40%;
+  animation-duration:4s;
+}
+
+.h3{
+  left:20%;
+  top:25%;
+  animation-duration:6s;
+}
+
+.h4{
+  right:20%;
+  bottom:20%;
+  animation-duration:5.5s;
+}
+
+@keyframes heartFloat{
+  0%,100%{
+    transform:translateY(0) scale(1);
+  }
+
+  50%{
+    transform:translateY(-20px) scale(1.2);
+  }
+}
+
+/* ===== CARD ===== */
+
+.home-card{
+  position:relative;
+  z-index:10;
+  width:min(680px,94vw);
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(16px);
+  border-radius:36px;
+  padding:36px 32px 32px;
+  border:3px solid rgba(255,110,180,.4);
+  text-align:center;
+  overflow:hidden;
+  animation:borderGlow 4s linear infinite;
+  box-shadow:
+    0 8px 40px rgba(255,110,180,.35),
+    0 0 30px rgba(255,255,255,.4);
+}
+
+.home-card::before{
+  content:'';
+  position:absolute;
+  top:-120%;
+  left:-40%;
+  width:80%;
+  height:300%;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.45),
+    transparent
+  );
+  transform:rotate(25deg);
+  animation:shineMove 5s linear infinite;
+}
+
+@keyframes shineMove{
+  0%{
+    left:-60%;
+  }
+
+  100%{
+    left:140%;
+  }
+}
+
+@keyframes borderGlow{
+  0%{
+    border-color:#ff8ecf;
+  }
+
+  25%{
+    border-color:#c99cff;
+  }
+
+  50%{
+    border-color:#9efff5;
+  }
+
+  75%{
+    border-color:#fff49e;
+  }
+
+  100%{
+    border-color:#ff8ecf;
+  }
+}
+
+.ribbon{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--hot),var(--pink),var(--lilac));
+  color:white;
+  font-family:'Fredoka One',cursive;
+  font-size:13px;
+  padding:6px 22px;
+  border-radius:20px;
+  box-shadow:0 4px 14px rgba(255,45,120,.4);
+}
+
+.mascot-main{
+  font-size:90px;
+  display:block;
+  animation:mascotJump 1.6s ease-in-out infinite;
+}
+
+@keyframes mascotJump{
+  0%,100%{
+    transform:translateY(0) rotate(-3deg);
+  }
+
+  40%{
+    transform:translateY(-14px) rotate(3deg);
+  }
+}
+
+.app-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(28px,6vw,46px);
+  background:linear-gradient(135deg,var(--hot),#ff6eb4,#c96bff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:4px;
+}
+
+.app-subtitle{
+  font-size:13px;
+  font-weight:700;
+  color:#cc4488;
+  margin-bottom:20px;
+}
+
+.dev-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:linear-gradient(135deg,#ffd6ec,#f0d0ff);
+  border:2px solid var(--pink);
+  border-radius:50px;
+  padding:8px 20px;
+  margin-bottom:22px;
+}
+
+.dev-name{
+  font-family:'Fredoka One',cursive;
+  font-size:15px;
+  color:var(--hot);
+}
+
+.steps-title{
+  font-family:'Fredoka One',cursive;
+  font-size:18px;
+  color:var(--hot);
+  margin-bottom:12px;
+}
+
+.steps-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:24px;
+}
+
+@media(max-width:520px){
+  .steps-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+.step-card{
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,230,245,.9));
+  border:2px solid rgba(255,110,180,.25);
+  border-radius:18px;
+  padding:12px 14px;
+  text-align:left;
+  transition:.3s;
+}
+
+.step-card:hover{
+  transform:translateY(-5px) scale(1.02);
+  box-shadow:0 0 20px rgba(255,110,180,.4);
+}
+
+.step-head{
+  font-weight:900;
+  font-size:12px;
+  color:var(--hot);
+}
+
+.step-desc{
+  font-size:11px;
+  font-weight:600;
+  color:#996688;
+}
+
+.start-btn{
+  background:linear-gradient(135deg,var(--hot),#ff6eb4,#c96bff);
+  color:white;
+  border:none;
+  border-radius:24px;
+  padding:16px 48px;
+  font-family:'Fredoka One',cursive;
+  font-size:20px;
+  cursor:pointer;
+  transition:.2s;
+  animation:btnGlow 2s ease-in-out infinite alternate;
+}
+
+.start-btn:hover{
+  transform:scale(1.06);
+}
+
+@keyframes btnGlow{
+  from{
+    box-shadow:
+      0 0 10px #ff7ec7,
+      0 0 20px #ff9ee0;
+  }
+
+  to{
+    box-shadow:
+      0 0 20px #ff7ec7,
+      0 0 40px #ff9ee0,
+      0 0 60px #ffd6ff;
+  }
+}
+
+.hint-txt{
+  margin-top:10px;
+  font-size:11px;
+  font-weight:700;
+  color:#cc88aa;
+}
+
+/* ===== MUSIC BADGE ===== */
+
+.music-badge{
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(8px);
+  border:2px solid var(--pink);
+  border-radius:50px;
+  padding:6px 18px;
+  font-size:11px;
+  font-weight:800;
+  color:var(--hot);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  z-index:20;
+}
+
+/* ===== TRANSITION ===== */
+
+.trans-overlay{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff2d78,#ff6eb4,#c96bff);
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.5s;
+}
+
+.trans-overlay.active{
+  opacity:1;
+  pointer-events:all;
+}
+
+.trans-txt{
+  font-family:'Fredoka One',cursive;
+  font-size:32px;
+  color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="deco-bg">
+
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+  <div class="bubble b5"></div>
+  <div class="bubble b6"></div>
+
+  <div class="emoji-float e1">🌸</div>
+  <div class="emoji-float e2">🎀</div>
+  <div class="emoji-float e3">💕</div>
+  <div class="emoji-float e4">🌷</div>
+  <div class="emoji-float e5">🍭</div>
+  <div class="emoji-float e6">⭐</div>
+
+  <div class="star s1">✦</div>
+  <div class="star s2">✦</div>
+  <div class="star s3">✦</div>
+  <div class="star s4">✦</div>
+  <div class="star s5">✦</div>
+  <div class="star s6">✦</div>
+
+  <div class="heart h1">💖</div>
+  <div class="heart h2">💕</div>
+  <div class="heart h3">💗</div>
+  <div class="heart h4">💞</div>
+
+</div>
+
+<div class="music-badge">
+  🎵 <span id="musicStatus">Loading music...</span>
+</div>
+
+<div class="trans-overlay" id="transOverlay">
+  <div class="trans-txt">🎀 Let's GO! 🎀</div>
+</div>
+
+<div class="home-card">
+
+  <div class="ribbon">✨ Welcome, Cutie! ✨</div>
+
+  <span class="mascot-main">🐱</span>
+
+  <div class="app-title">
+    ⚡ Broken Translator
+  </div>
+
+  <div class="app-subtitle">
+    English Grammar Game 🎸
+  </div>
+
+  <div class="dev-badge">
+    🌸
+    <span class="dev-name">Fadhilah As Syifa</span>
+    🌸
+  </div>
+
+  <div class="steps-title">
+    📋 How To Play
+  </div>
+
+  <div class="steps-grid">
+
+    <div class="step-card">
+      <div class="step-head">🔍 Read the Sentence</div>
+      <div class="step-desc">
+        Fix the broken grammar sentence.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head">⏰ Beat the Timer</div>
+      <div class="step-desc">
+        Answer before time runs out.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head">👆 Pick the Fix</div>
+      <div class="step-desc">
+        Choose the correct answer.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head">💖 Guard Your Lives</div>
+      <div class="step-desc">
+        Don't lose all your hearts.
+      </div>
+    </div>
+
+  </div>
+
+  <button class="start-btn" onclick="startGame()">
+    ⚡ Start Playing! 🎀
+  </button>
+
+  <div class="hint-txt">
+    ✦ click to begin your grammar adventure ✦
+  </div>
+
+</div>
+
+<audio id="bgAudio" loop autoplay muted>
+  <source src="hi.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+
+const audio = document.getElementById('bgAudio');
+
+function tryPlay(){
+
+  audio.muted = false;
+  audio.volume = 0.45;
+
+  audio.play().then(()=>{
+
+    document.getElementById('musicStatus').textContent =
+      '🎵 hi.mpeg is playing~';
+
+  }).catch(()=>{
+
+    document.getElementById('musicStatus').textContent =
+      '🎵 click screen to play music~';
+
+  });
+
+}
+
+window.addEventListener('load',()=>{
+
+  tryPlay();
+
+});
+
+document.addEventListener('click',()=>{
+
+  tryPlay();
+
+});
+
+function startGame(){
+
+  tryPlay();
+
+  const overlay = document.getElementById('transOverlay');
+
+  overlay.classList.add('active');
+
+  setTimeout(()=>{
+
+    window.location.href='index.html';
+
+  },1800);
+
+}
+
+</script>
+
+</body>
+</html>
